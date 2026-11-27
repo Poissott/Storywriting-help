@@ -18,3 +18,13 @@ The server needs Postgres and creates its own tables (`game_rooms`, `game_player
 - `npm start` runs the server, which also serves the production build from `npm run build`.
 - `npm run dev` runs the Vite dev server, which proxies sockets to the server on port 8080.
 - `npm test` plays real games against a real server. It needs the same database variables and should get a database of its own.
+
+## Deployment
+
+| Part | Where | Configuration |
+| --- | --- | --- |
+| Frontend | Appwrite Sites (`https://storywriting-help.appwrite.network`) | Site variable `VITE_SOCKET_URL` = the game server's URL. It is baked in at build time, so redeploy after changing it |
+| Game server | Render free web service, defined in `render.yaml` | `DATABASE_URL`, `ALLOWED_ORIGINS` |
+| Database | Neon free Postgres | Its connection string goes into `DATABASE_URL` on Render |
+
+The free Render service sleeps after a while without traffic, so the first visit after a quiet spell waits a moment while it wakes up.

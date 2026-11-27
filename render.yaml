@@ -1,0 +1,18 @@
+# Render Blueprint for the game server (Express + Socket.io).
+# The frontend is hosted separately on Appwrite Sites and connects here through VITE_SOCKET_URL.
+services:
+  - type: web
+    name: storytelling-server
+    runtime: node
+    plan: free
+    region: frankfurt
+    branch: master
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      # Postgres connection string, e.g. from Neon. Asked for when the Blueprint is created.
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://storywriting-help.appwrite.network
