@@ -130,8 +130,8 @@ function Lobby() {
 
     if (notFound) {
         return (
-            <div className="bg-one min-h-screen flex items-center justify-center p-4">
-                <div className="bg-two rounded-2xl shadow-2xl p-8 max-w-2xl w-full flex flex-col items-center gap-4">
+            <div className="bg-page min-h-screen flex items-center justify-center p-4">
+                <div className="bg-two rounded-2xl shadow-panel p-8 max-w-2xl w-full flex flex-col items-center gap-4">
                     <p className="text-four text-lg">This room is no longer available.</p>
                     <Link to="/" className="link">Back to Home</Link>
                 </div>
@@ -205,8 +205,8 @@ function Lobby() {
     }
 
     return (
-        <div className="bg-one min-h-screen flex items-center justify-center p-4 gap-4">
-            <div className="bg-two rounded-2xl shadow-2xl p-8 max-w-2xl w-full">
+        <div className="bg-page min-h-screen flex items-center justify-center p-4 gap-4">
+            <div className="bg-two rounded-2xl shadow-panel p-8 max-w-2xl w-full">
                 <div className="flex flex-col gap-6">
                     <button
                         onClick={handleCopy}
@@ -272,7 +272,7 @@ function Lobby() {
                 </div>
             </div>
             <div
-                className={`bg-two rounded-2xl shadow-2xl transition-all duration-500 transform ${
+                className={`bg-two rounded-2xl shadow-panel transition-all duration-500 transform ${
                     showRules ? 'opacity-100 translate-x-0 w-72 p-6' : 'opacity-0 translate-x-8 pointer-events-none w-0 p-0 overflow-hidden'
                 }`}
             >

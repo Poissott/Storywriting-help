@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @tailwind utilities;
 @theme {
+    --shadow-panel: 0 30px 60px -10px rgb(0 0 0 / 0.7), 0 12px 24px -8px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(246 239 227 / 0.06);
+    --font-sans:"Anta", ui-sans-serif, system-ui, sans-serif;
     --color-one: #16121F;
     --color-two: #251E35;
     --color-three: #F5B544;
@@ -31,6 +33,15 @@
     .btn-secondary {
         @apply px-6 py-3 text-three border border-three/40 bg-three/10
         hover:-translate-y-0.5 hover:bg-three/20 hover:border-three;
+    }
+
+    /* Static page background: soft diagonal light beams over a base that lightens toward the top right. */
+    .bg-page {
+        background-color: var(--color-one);
+        background-image:
+            repeating-linear-gradient(135deg, transparent 0 28px, rgb(246 239 227 / 0.025) 28px 30px),
+            linear-gradient(to top right, var(--color-one) 40%, var(--color-two));
+        background-attachment: fixed;
     }
 
     .link {

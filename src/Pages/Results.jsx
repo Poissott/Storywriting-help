@@ -24,8 +24,8 @@ function Results() {
     }
 
     return (
-        <div className="bg-one min-h-screen flex items-center justify-center p-4">
-            <div className="bg-two rounded-2xl shadow-2xl p-8 max-w-3xl w-full">
+        <div className="bg-page min-h-screen flex items-center justify-center p-4">
+            <div className="bg-two rounded-2xl shadow-panel p-8 max-w-3xl w-full">
                 <div className="flex flex-col gap-6">
                     <div className="text-center">
                         <h1 className="text-5xl font-bold text-three mb-2">Your Story</h1>

@@ -13,8 +13,8 @@ function HomePage() {
     }, []);
 
     return (
-        <div className="bg-one min-h-screen flex items-center justify-center">
-            <div className="bg-two rounded-2xl shadow-2xl p-12 max-w-lg w-full mx-4">
+        <div className="bg-page min-h-screen flex items-center justify-center">
+            <div className="bg-two rounded-2xl shadow-panel p-12 max-w-lg w-full mx-4">
                 <div className="flex flex-col gap-8 items-center">
                     <h1 className="text-6xl font-bold text-three text-center">Storytelling</h1>
                     <p className="text-lg text-four/80 text-center">Create a collaborative story with friends</p>

@@ -83,8 +83,8 @@ function PlayGame() {
     }
     if (notice) {
         return (
-            <div className="bg-one min-h-screen flex items-center justify-center p-4">
-                <div className="bg-two rounded-2xl shadow-2xl p-8 max-w-3xl w-full flex flex-col items-center gap-4">
+            <div className="bg-page min-h-screen flex items-center justify-center p-4">
+                <div className="bg-two rounded-2xl shadow-panel p-8 max-w-3xl w-full flex flex-col items-center gap-4">
                     <p className="text-four text-lg">{notice}</p>
                     <Link to="/" className="link">Back to Home</Link>
                 </div>
@@ -102,8 +102,8 @@ function PlayGame() {
     );
 
     return (
-        <div className="bg-one min-h-screen flex items-center justify-center p-4">
-            <div className="bg-two rounded-2xl shadow-2xl p-8 max-w-3xl w-full">
+        <div className="bg-page min-h-screen flex items-center justify-center p-4">
+            <div className="bg-two rounded-2xl shadow-panel p-8 max-w-3xl w-full">
                 {!connected && (
                     <p className="text-three text-sm font-medium text-center mb-4">Connection lost, reconnecting...</p>
                 )}
