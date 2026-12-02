@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, {useEffect, useRef, useState} from 'react';
 import {Link, useParams} from "react-router-dom";
 import socket from "../Server/socket.js";
 import Select from "react-select";
@@ -71,6 +71,15 @@ function Lobby() {
     const latestRename = useRef(0);
     const [startError, setStartError] = useState(null);
     const [showRules, setShowRules] = useState(false);
+
+    useEffect(() => {
+        if (!showRules) return;
+        const closeOnEscape = (event) => {
+            if (event.key === "Escape") setShowRules(false);
+        };
+        window.addEventListener("keydown", closeOnEscape);
+        return () => window.removeEventListener("keydown", closeOnEscape);
+    }, [showRules]);
 
     const userList = room?.players ?? [];
     const isHost = Boolean(me?.isHost);
@@ -271,15 +280,30 @@ function Lobby() {
                     </div>
                 </div>
             </div>
+            {/* Below md: full-screen modal with backdrop. md and up: slide-in side panel. */}
             <div
-                className={`bg-two rounded-2xl shadow-panel transition-all duration-500 transform ${
-                    showRules ? 'opacity-100 translate-x-0 w-72 p-6' : 'opacity-0 translate-x-8 pointer-events-none w-0 p-0 overflow-hidden'
+                onClick={() => setShowRules(false)}
+                className={`fixed inset-0 z-50 flex items-center justify-center p-4 bg-one/70 backdrop-blur-sm transition-opacity duration-300
+                    md:static md:inset-auto md:z-auto md:block md:p-0 md:bg-transparent md:backdrop-blur-none ${
+                    showRules ? 'opacity-100' : 'opacity-0 pointer-events-none'
                 }`}
             >
-                <div className="flex flex-col gap-4">
+            <div
+                role="dialog"
+                aria-label="Game Rules"
+                aria-hidden={!showRules}
+                onClick={(event) => event.stopPropagation()}
+                className={`bg-two rounded-2xl shadow-panel transition-all duration-300 transform w-full max-w-sm p-6 md:max-w-none ${
+                    showRules
+                        ? 'scale-100 md:opacity-100 md:translate-x-0 md:w-72 md:p-6'
+                        : 'scale-95 md:scale-100 md:opacity-0 md:translate-x-8 md:w-0 md:p-0 md:overflow-hidden'
+                }`}
+            >
+                <div className="flex flex-col gap-4 ">
                     <button
                         onClick={() => setShowRules(false)}
-                        className="text-accent hover:text-three cursor-pointer transition-colors text-2xl leading-none self-end"
+                        aria-label="Close rules"
+                        className="self-end -mt-3 -mr-3 w-11 h-11 flex items-center justify-center text-accent text-2xl leading-none cursor-pointer transition-colors hover:text-three"
                     >
                         ×
                     </button>
@@ -292,6 +316,7 @@ function Lobby() {
                             Additionally, you can set time limit per round in this mode.</p>
                     </div>
                 </div>
+            </div>
             </div>
         </div>
     );
